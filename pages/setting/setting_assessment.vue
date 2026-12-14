@@ -35,7 +35,7 @@
                                             <InputGroupAddon>
                                                 <i class="pi pi-calendar-plus"></i>
                                             </InputGroupAddon>
-                                            <InputText v-model="text_no" type="number" placeholder="ข้อ" autocomplete="off" /> 
+                                            <InputText id="text_no" v-model="text_no" type="text" placeholder="เช่น 1.1.1.2" autocomplete="off" />
                                         </InputGroup> 
                                     </div>
                                     <div class="field col-12 md:col-6">
@@ -628,7 +628,11 @@
         },
 
         // บันทึกแบบจัดการ ป.1 
-        async saveData() {  
+        async saveData() {
+            const itemNo = String(this.text_no ?? '').trim();
+            if (itemNo.length > 50 || !/^[0-9]+(?:\.[0-9]+)*$/.test(itemNo)) {
+                return Swal.fire("กรุณาตรวจสอบข้อที่", "ใช้ตัวเลขคั่นด้วยจุด เช่น 1.1.1.2 ความยาวไม่เกิน 50 ตัวอักษร", "warning");
+            }
             await axios.post('   http://127.0.0.1:8000/api/saveDataPerson', {
                 staff_id: this.staffid_Main,
                 fac_id: this.facid_Main,
@@ -636,7 +640,7 @@
                 evalua: this.evalua,
                 text_edt: this.text_edt,
                 dropdownItemH: this.dropdownItemH.id,
-                text_no: this.text_no,
+                text_no: itemNo,
                 text_name: this.text_name,
                 text_target: this.dropdownItemTarget.value,
                 text_weight: this.text_weight, 

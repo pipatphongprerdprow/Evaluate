@@ -65,7 +65,7 @@ CREATE TABLE `p01_chk` (
 CREATE TABLE `p01_person` (
   `p_id` int NOT NULL,
   `h_id` int NOT NULL,
-  `p_no` varchar(5) COLLATE utf8mb4_general_ci NOT NULL,
+  `p_no` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
   `p_subject` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
   `p_target` varchar(10) COLLATE utf8mb4_general_ci DEFAULT NULL,
   `p_weight` varchar(10) COLLATE utf8mb4_general_ci DEFAULT NULL,
